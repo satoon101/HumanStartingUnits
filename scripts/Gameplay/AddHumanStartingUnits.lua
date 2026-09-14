@@ -5,7 +5,7 @@
 
 print("=== Add Human Starting Units (Gameplay) Loading ===")
 
-g_StartUnitsSpawned = false
+ENABLE_SPAWNING_UNITS = false
 
 function IsGoodSpawnPlot(plot)
     if plot:IsImpassable() then
@@ -25,15 +25,15 @@ end
 
 
 function AddExtraUnits(playerID, cityID, iX, iY)
-    if g_StartUnitsSpawned then
+    if not ENABLE_SPAWNING_UNITS then
         return
     end
 
-    local currentTurn = Game.GetCurrentGameTurn()
-    local gameStartTurn = GameConfiguration.GetStartTurn()
-    if currentTurn ~= gameStartTurn then
-        return
-    end
+    --local currentTurn = Game.GetCurrentGameTurn()
+    --local gameStartTurn = GameConfiguration.GetStartTurn()
+    --if currentTurn ~= gameStartTurn then
+    --    return
+    --end
 
     local player = Players[playerID]
     -- only run for human players
@@ -69,9 +69,14 @@ function AddExtraUnits(playerID, cityID, iX, iY)
     end
     local builderUnitTypeID = GameInfo.Units["UNIT_BUILDER"].Index
     UnitManager.InitUnit(playerID, builderUnitTypeID, iX, iY)
-    g_StartUnitsSpawned = true
 end
 
 Events.CityAddedToMap.Add(AddExtraUnits)
+
+function EnableSpawningUnits()
+    ENABLE_SPAWNING_UNITS = true
+end
+
+Events.LoadGameViewStateDone.Add(EnableSpawningUnits)
 
 print("=== Add Human Starting Units (Gameplay) Loaded ===")
