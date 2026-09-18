@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Mod id="bb992bb3-ef14-4407-8880-c5abf292ab26" version="1">
+
     <Properties>
         <Name>Extra Human Starts</Name>
         <Description>Adds extra starting units for human players.</Description>
@@ -9,12 +10,15 @@
     </Properties>
 
     <InGameActions>
+
         <AddGameplayScripts id="ExtraStartingUnitsScript">
             <File>scripts/Gameplay/AddHumanStartingUnits.lua</File>
         </AddGameplayScripts>
+
     </InGameActions>
 
     <Files>
         <File>scripts/Gameplay/AddHumanStartingUnits.lua</File>
     </Files>
+
 </Mod>
